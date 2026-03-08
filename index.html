@@ -1,0 +1,30 @@
+<!--
+  Copyright (c) 2026 Josias Matschulat
+  SPDX-License-Identifier: AGPL-3.0-only
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Josias Matschulat">
+  <title>Generic and Chromatic Circles</title>
+  <link rel="license" href="LICENSE">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <div class="viewport-svgs">
+    <div class="circle-panel left-panel">
+      <svg id="left-svg" viewBox="0 0 100 100" role="img" aria-label="Generic Circle"></svg>
+      <button id="left-label-switch" class="circle-switch" type="button">Use Do Re Mi</button>
+    </div>
+
+    <div class="circle-panel right-panel">
+      <svg id="right-svg" viewBox="0 0 100 100" role="img" aria-label="Chromatic Circle"></svg>
+      <button id="right-label-switch" class="circle-switch" type="button">Use Note Names</button>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+/*
+ * Copyright (c) 2026 Josias Matschulat
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+html,
+body {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.viewport-svgs {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.circle-panel {
+  position: relative;
+  flex: 1 1 50%;
+  width: 50%;
+  height: 100%;
+}
+
+.viewport-svgs svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.circle-switch {
+  position: absolute;
+  bottom: 1rem;
+  z-index: 2;
+  border: 1px solid #111;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  &:hover {
+    transform: scale(105%);
+    transition: none;
+  }
+  filter: drop-shadow(1px 1px 1px #0007);
+}
+
+.left-panel .circle-switch {
+  left: 1rem;
+}
+
+.right-panel .circle-switch {
+  right: 1rem;
+}
+
+#left-svg {
+  background: #eee;
+  .note-label { font-size: 11px; }
+}
+
+#right-svg {
+  background: #eee;
+  border-left: dotted 3px #555;
+  .note-label { font-size: 8px; }
+}
+
+.note-node {
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 0.5;
+  cursor: pointer;
+  transform-box: border-box;
+  transform-origin: center;
+  transition: transform 0.2s;
+  &:hover {
+    transform: scale(102%);
+    transition: none;
+  }}
+
+.note-node.black-key {
+  fill: #000;
+}
+
+@keyframes note-select-shadow-pulse {
+  0%   { 
+    fill: #f77;
+    filter: drop-shadow(0 0 0 #f77); 
+  }
+  40%  { 
+    fill: #f44;
+    filter: drop-shadow(0 0 1px #f77); 
+  }
+  99%  { 
+    fill: #f00;
+    filter: drop-shadow(0 0 3px #f440); 
+  }
+  100% { filter: none; }
+}
+
+@keyframes note-select-scale-pulse {
+  0% {
+    transform: scale(101%);
+  }
+  100% {
+    transform: scale(100%);
+  }
+}
+
+.note-group.is-selected {
+  .note-node {
+      fill: #f00;
+  }
+  .note-label {
+      fill: #fff;
+  }
+}
+
+.note-group.is-selected .note-node {
+  animation: 
+    note-select-shadow-pulse 0.2s ease-out,
+    note-select-scale-pulse 0.3s infinite alternate ease-in-out;
+}
+
+.note-label {
+  fill: #000;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+.note-label.black-key {
+  fill: #fff;
+}
+
+.center-note-label {
+  fill: #000;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (orientation: portrait) {
+  .viewport-svgs {
+    flex-direction: column;
+  }
+
+  .circle-panel {
+    width: 100%;
+    height: 50%;
+    flex: 1 1 50%;
+  }
+
+  .viewport-svgs svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  #right-svg {
+    border-left: none;
+    border-top: dashed 2px #000;
+  }
+}
