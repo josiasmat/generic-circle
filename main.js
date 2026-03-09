@@ -91,6 +91,7 @@ function drawCircle(n, svg, labels = [], blacks = []) {
   const orbitRadius = (50 - OUTER_PADDING + (MIN_NODE_GAP / 2)) / (1 + sinHalfStep);
   const nodeDistance = 2 * orbitRadius * sinHalfStep;
   const nodeRadius = Math.max(0, (nodeDistance - MIN_NODE_GAP) / 2);
+  const highlightRadius = nodeRadius * 0.9;
 
   for (let i = 0; i < n; i += 1) {
     const angle = (-Math.PI / 2) + (i * 2 * Math.PI) / n;
@@ -111,6 +112,14 @@ function drawCircle(n, svg, labels = [], blacks = []) {
     node.setAttribute('r', nodeRadius.toString());
     node.setAttribute('value', i);
     group.appendChild(node);
+
+    const highlight = createSvgElement('circle');
+    highlight.classList.add('note-highlight');
+    highlight.setAttribute('cx', x.toString());
+    highlight.setAttribute('cy', y.toString());
+    highlight.setAttribute('r', highlightRadius.toString());
+    highlight.setAttribute('value', i);
+    group.appendChild(highlight);
 
     const label = createSvgElement('text');
     label.classList.add('note-label');

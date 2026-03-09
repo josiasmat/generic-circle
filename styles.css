@@ -2,8 +2,14 @@
  * Copyright (c) 2026 Josias Matschulat
  * SPDX-License-Identifier: AGPL-3.0-only
  */
+
+:root {
+  --font: ui-serif, serif;
+}
+
 html,
-body {
+body,
+main {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
@@ -11,21 +17,18 @@ body {
   overflow: hidden;
 }
 
-.viewport-svgs {
+main {
   display: flex;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
 }
 
-.circle-panel {
+.svg-container {
   position: relative;
   flex: 1 1 50%;
   width: 50%;
   height: 100%;
 }
 
-.viewport-svgs svg {
+main svg {
   width: 100%;
   height: 100%;
   display: block;
@@ -39,7 +42,7 @@ body {
   border-radius: 999px;
   background: #fff;
   color: #111;
-  font-family: "Times New Roman", Times, Georgia, serif;
+  font-family: var(--font);
   font-size: 0.9rem;
   line-height: 1;
   padding: 0.45rem 0.75rem;
@@ -52,85 +55,92 @@ body {
   filter: drop-shadow(1px 1px 1px #0007);
 }
 
-.left-panel .circle-switch {
+#left-container {
+  border-right: dotted 3px #555;
+}
+
+#left-container .circle-switch {
   left: 1rem;
 }
 
-.right-panel .circle-switch {
+#right-container .circle-switch {
   right: 1rem;
 }
 
-#left-svg {
+#left-svg, #right-svg {
   background: #eee;
+}
+
+#left-svg {
   .note-label { font-size: 11px; }
 }
 
 #right-svg {
-  background: #eee;
-  border-left: dotted 3px #555;
   .note-label { font-size: 8px; }
+}
+
+.note-group,
+.note-node,
+.note-highlight {
+  cursor: pointer;
+  transform-box: border-box;
+  transform-origin: center;
 }
 
 .note-node {
   fill: #fff;
   stroke: #000;
-  stroke-width: 0.5;
-  cursor: pointer;
-  transform-box: border-box;
-  transform-origin: center;
+  stroke-width: 0.4;
   transition: transform 0.2s;
   &:hover {
     transform: scale(102%);
     transition: none;
-  }}
+  }
+}
 
 .note-node.black-key {
-  fill: #000;
+  fill: #222;
+}
+
+.note-highlight {
+  visibility: hidden;
+  fill: red;
+  stroke: none;
+  pointer-events: none;
 }
 
 @keyframes note-select-shadow-pulse {
-  0%   { 
-    fill: #f77;
-    filter: drop-shadow(0 0 0 #f77); 
-  }
-  40%  { 
-    fill: #f44;
-    filter: drop-shadow(0 0 1px #f77); 
-  }
-  99%  { 
-    fill: #f00;
-    filter: drop-shadow(0 0 3px #f440); 
-  }
+  0%   { filter: drop-shadow(0 0 0 #f77);    }
+  40%  { filter: drop-shadow(0 0 1px #f77);  }
+  99%  { filter: drop-shadow(0 0 3px #f440); }
   100% { filter: none; }
 }
 
 @keyframes note-select-scale-pulse {
-  0% {
-    transform: scale(101%);
-  }
-  100% {
-    transform: scale(100%);
-  }
+  0%   { transform: scale(100.5%); }
+  100% { transform: scale(99.5%);  }
 }
 
 .note-group.is-selected {
-  .note-node {
-      fill: #f00;
+  .note-highlight {
+    visibility: visible;
   }
   .note-label {
-      fill: #fff;
+    fill: #fff;
   }
 }
 
 .note-group.is-selected .note-node {
-  animation: 
-    note-select-shadow-pulse 0.2s ease-out,
-    note-select-scale-pulse 0.3s infinite alternate ease-in-out;
+  animation: note-select-shadow-pulse 0.2s ease-out,
+}
+
+.note-group.is-selected .note-highlight {
+  animation: note-select-scale-pulse 0.3s infinite alternate ease-in-out;
 }
 
 .note-label {
   fill: #000;
-  font-family: "Times New Roman", Times, Georgia, serif;
+  font-family: var(--font);
   text-anchor: middle;
   pointer-events: none;
   user-select: none;
@@ -142,7 +152,7 @@ body {
 
 .center-note-label {
   fill: #000;
-  font-family: "Times New Roman", Times, Georgia, serif;
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 700;
   text-anchor: middle;
@@ -151,23 +161,24 @@ body {
 }
 
 @media (orientation: portrait) {
-  .viewport-svgs {
+  main {
     flex-direction: column;
   }
 
-  .circle-panel {
+  .svg-container {
     width: 100%;
     height: 50%;
     flex: 1 1 50%;
   }
 
-  .viewport-svgs svg {
+  main svg {
     width: 100%;
     height: 100%;
   }
 
-  #right-svg {
-    border-left: none;
-    border-top: dashed 2px #000;
+  #left-container {
+    border-right: none;
+    border-bottom: dotted 3px #555;
   }
+
 }
